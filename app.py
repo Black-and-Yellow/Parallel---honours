@@ -108,8 +108,13 @@ def create_job():
     results = request.files.get("stride_results")
     result_path = None
     if results and results.filename:
-        result_path = UPLOADS / f"{job_id}_results.json"
+        context_dir = UPLOADS / f"{job_id}_stride_context"
+        context_dir.mkdir()
+        result_path = context_dir / "results.json"
         results.save(result_path)
+        lane_mask = request.files.get("lane_labels")
+        if lane_mask and lane_mask.filename:
+            lane_mask.save(context_dir / "lane_labels.png")
     settings = {
         "localisation": "muthu",
         "tracking": request.form.get("tracking", "muthu"),

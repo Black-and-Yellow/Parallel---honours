@@ -59,9 +59,9 @@ Select **Image sequence**, choose the folder containing numbered frames such as
 
 ### Existing STRIDE result
 
-Uploading a generated `results.json` skips the first pass. When
-`lane_labels.png` is beside the JSON, exact region masks are used. Otherwise,
-the exported STRIDE bounding boxes are used as a compatibility fallback.
+Uploading a generated `results.json` skips the first pass. Upload its optional
+`lane_labels.png` in the next field to use exact region masks. Otherwise, the
+exported STRIDE bounding boxes are used as a compatibility fallback.
 
 If no result is provided, the bundled STRIDE-R runs first. Live processed-video
 streaming begins during the subsequent traffic-processing pass.

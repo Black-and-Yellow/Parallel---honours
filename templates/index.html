@@ -25,6 +25,7 @@
           <label>Sequence FPS<input type="number" name="sequence_fps" value="25" min="1" step="1"></label>
         </div>
         <label>STRIDE result <small>Optional; generated when omitted</small><input type="file" name="stride_results" accept="application/json"></label>
+        <label>STRIDE lane mask <small>Optional lane_labels.png accompanying the result</small><input type="file" name="lane_labels" accept="image/png"></label>
         <div class="section-title">Processing</div>
         <label>Tracking<select name="tracking"><option value="muthu">Object-first centroid association</option><option value="jaisuriya">Detection-first nearest association</option></select></label>
         <label>Speed estimation<select name="speed"><option value="jaisuriya">Stabilized interval estimate</option><option value="muthu">Frame-wise EMA estimate</option></select></label>
