@@ -1,0 +1,16 @@
+{
+  "video": "path/to/video-or-frames",
+  "color_channel": "V",
+  "grids": {
+    "rows": 7,
+    "cols": 14
+  },
+  "threshold_mode": "hybrid",
+  "otsu_offset": 0,
+  "hybrid_scene_weight": 0.6,
+  "use_kalman": true,
+  "track_base_max_distance": 60.0,
+  "track_speed_gate_gain": 0.15,
+  "track_min_distance": 30.0,
+  "track_max_distance": 120.0
+}

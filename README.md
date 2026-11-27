@@ -2,7 +2,7 @@
 
 Standalone implementation by Muthuraja S. This project analyses fixed-camera traffic with scene-adaptive contrast, foreground extraction, grid localisation and centroid tracking. The standalone detector uses OpenCV and NumPy on a CPU and needs no detector weights.
 
-This branch starts from the original standalone honours commit `eefd53c`. That commit contains the detector, evaluator, modular pipeline, tools and research assets. The submission commit adds documentation and example configuration. The team application, which also uses STRIDE-R and other team components, is on [main](https://github.com/Black-and-Yellow/Parallel---honours/tree/main).
+This branch starts from the original standalone honours commit `eefd53c`. That commit contains the detector, evaluator, modular pipeline, tools and research assets. The BTP submission adds the working research source from the semester and the two manuscripts.
 
 ## Install and run
 
@@ -38,5 +38,14 @@ Use an available sequence name. The example caps each sequence at 200 frames. Se
 | `data/` | Default parameters, ROI annotations and example evaluator paths |
 | `tools/` | ROI annotation, visualisation and diagnostic utilities |
 | `research/` | Development notes, parameter tuning records and research figures |
+| `workspace/` | Semester source snapshot, including the original research scripts and utilities |
+| `papers/` | Conference paper and journal manuscript PDFs |
 
 The camera-ready ICNGIS 2026 paper (ID 419) reports an F1 score of 71.03%, precision of 73.45%, recall of 68.77% and CPU throughput of 45.7 FPS on the reported 60-sequence evaluation. The packaged demo has its own defaults. Static traffic, dense overlap and uncalibrated speed estimates remain limitations.
+
+## Manuscripts
+
+- [ICNGIS 2026 camera-ready paper, Paper 419](papers/ICNGIS_2026_Paper_419.pdf)
+- [Journal manuscript on scene-aware traffic density estimation](papers/Journal_Manuscript.pdf)
+
+Use the top-level detector and evaluator for the documented workflow. The research scripts under `workspace/` preserve the semester implementation and may need local dataset paths or camera settings. For the parallel runner, copy `workspace/src/user_input_data.example.json` to `user_input_data.json` in the working directory and set the video path. Raw datasets, runtime media and virtual environments are supplied locally when needed.
