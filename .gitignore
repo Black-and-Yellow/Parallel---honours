@@ -65,3 +65,6 @@ comparison_report/
 .vscode/
 .idea/
 *.swp
+
+data/eval.local.json
+eval_results/

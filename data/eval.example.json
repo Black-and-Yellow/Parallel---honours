@@ -1,0 +1,8 @@
+{
+  "images_root": "path/to/DETRAC-Images",
+  "train_annot_dir": "path/to/DETRAC-Train-Annotations-XML",
+  "test_annot_dir": "path/to/DETRAC-Test-Annotations-XML",
+  "roi_annotations_file": "data/roi_annotations.json",
+  "use_train": true,
+  "max_eval_frames": 200
+}
