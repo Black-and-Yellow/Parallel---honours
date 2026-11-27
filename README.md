@@ -1,10 +1,29 @@
-# Classical computer vision for road traffic analysis
+# BTP: Classical and integrated traffic analysis
+
+This branch adds the team traffic analysis application under [`integrated/`](integrated/README.md). The standalone pipeline, semester source and [manuscripts](papers/) are available at the repository root. The [main branch](https://github.com/Black-and-Yellow/Parallel---honours/tree/main) contains Muthuraja S's individual submission.
+
+## Run the integrated application
+
+Use Python 3.10 or 3.11. From the repository root on Windows:
+
+```powershell
+cd integrated
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python app.py
+```
+
+Open <http://127.0.0.1:5050>. Upload an unannotated traffic video or select a folder of numbered frames. Leave the STRIDE upload blank to infer road regions and directions automatically. To reuse a previous run, upload its `results.json` and optional `lane_labels.png` for the same camera view. The interface shows a preview and provides the annotated video when processing finishes.
+
+On Linux or macOS, use `.venv/bin/python`. The [integrated README](integrated/README.md) includes CLI instructions and input formats. The [integration notes](docs/INTEGRATION.md) record contributor roles and how to interpret the reported results.
+
+## Standalone classical pipeline
 
 Standalone implementation by Muthuraja S. This project analyses fixed-camera traffic with scene-adaptive contrast, foreground extraction, grid localisation and centroid tracking. The standalone detector uses OpenCV and NumPy on a CPU and needs no detector weights.
 
-This branch starts from the original standalone honours commit `eefd53c`. That commit contains the detector, evaluator, modular pipeline, tools and research assets. The BTP submission adds the working research source from the semester and the two manuscripts.
+The standalone code starts from Muthuraja's original honours commit `eefd53c`. The BTP submission adds the research source from the semester and the two manuscripts.
 
-## Install and run
+### Install and run
 
 Use Python 3.10 or 3.11. From the repository root on Windows:
 
@@ -18,7 +37,7 @@ On Linux or macOS, replace `.venv\Scripts\python` with `.venv/bin/python`. Pass 
 
 The detector loads settings from `data/config.json`. Supply `--roi-file` with a JSON mapping source names (video filename including its extension, or image-sequence folder name) to arrays of `[x, y, width, height]` rectangles. The included ROI file contains camera-specific UA-DETRAC regions. Use `python tools/roi_annotator.py` to open the annotation utility. Calibrate pixels per metre and set the input frame rate appropriately before using speed estimates.
 
-## Evaluate on UA-DETRAC
+### Evaluate on UA-DETRAC
 
 Obtain the images and XML annotations separately. Copy `data/eval.example.json` to `data/eval.local.json` and set the dataset paths. A short run that checks the setup:
 
@@ -40,6 +59,7 @@ Use an available sequence name. The example caps each sequence at 200 frames. Se
 | `research/` | Development notes, parameter tuning records and research figures |
 | `workspace/` | Semester source snapshot, including the original research scripts and utilities |
 | `papers/` | Conference paper and journal manuscript PDFs |
+| `integrated/` | Team web application and command-line runner |
 
 The camera-ready ICNGIS 2026 paper (ID 419) reports an F1 score of 71.03%, precision of 73.45%, recall of 68.77% and CPU throughput of 45.7 FPS on the reported 60-sequence evaluation. The packaged demo has its own defaults. Static traffic, dense overlap and uncalibrated speed estimates remain limitations.
 
